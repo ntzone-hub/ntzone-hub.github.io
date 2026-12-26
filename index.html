@@ -642,15 +642,15 @@ button{font:inherit;color:inherit}
   <div id="viewWU" role="tabpanel" aria-labelledby="tabWU" hidden>
   <section id="wuSec">
     <div class="sec"><h2>Áo Warm up · đồng giá <span id="wuPrice">249.000đ</span></h2><small id="wuCount"></small></div>
-    <p class="soonlead">Áo warm up bóng rổ cộc tay và dài tay, size <span id="wuSize">S – 3XL</span>. <a href="#wuSz" class="wusz-jump">Xem bảng size ↓</a> Chọn mẫu bạn thích, bấm “Đặt mẫu này” và báo size, shop xác nhận qua Zalo.</p>
-    <div class="chips" id="wu-type"></div>
-    <div class="ogrid colors" id="wuGrid"></div>
+    <p class="soonlead">Áo warm up bóng rổ cộc tay và dài tay, size <span id="wuSize">S – 3XL</span>. Chọn mẫu bạn thích, bấm “Đặt mẫu này” và báo size, shop xác nhận qua Zalo.</p>
     <div class="wusz" id="wuSz">
       <div class="sec"><h2>Bảng size áo Warm up</h2></div>
       <div class="chips" id="wuSzTab"><button type="button" class="chip" data-sz="coc" aria-pressed="true">Cộc tay</button><button type="button" class="chip" data-sz="dai" aria-pressed="false">Dài tay</button></div>
       <a class="wusz-img" id="wuSzLink" href="size/warmup-coc-tay.webp" target="_blank" rel="noopener"><img id="wuSzImg" src="size/warmup-coc-tay.webp" alt="Bảng size áo Warm up cộc tay NTZONE" loading="lazy" width="1600" height="1395"></a>
       <p class="wusz-note">Phân vân giữa 2 size? Nhắn shop chiều cao và cân nặng để được tư vấn.</p>
     </div>
+    <div class="chips" id="wu-type"></div>
+    <div class="ogrid colors" id="wuGrid"></div>
   </section>
   <div class="xlink"><span>Tìm giày đi kèm?</span><button type="button" data-go="san">Xem giày sẵn →</button></div>
   </div>
@@ -1163,7 +1163,7 @@ function rangeSizes(r){if(!r)return [];const t=String(r).replace(/,/g,'.').toUpp
 function oSizes(o){const z=parseZS(o.zs,o.sz);if(z.length){const n=z.every(x=>/^\d/.test(x.s));return n?z.sort((a,b)=>zsNum(a.s)-zsNum(b.s)):z.sort((a,b)=>AP_SZ.indexOf(a.s)-AP_SZ.indexOf(b.s));}
   return rangeSizes(o.sz).map(s=>({s,p:null}));}
 const cwName=o=>{const m=(o.n||'').match(/"([^"]+)"/);return m?m[1]:o.n;};
-function oReset(){$('oBox').hidden=true;$('dPR').hidden=false;}
+function oReset(){document.querySelectorAll('.dsz').forEach(x=>x.remove());$('oBox').hidden=true;$('dPR').hidden=false;}
 function oPriceBox(o){const b=$('oPr');const sel=cur&&cur.selS;
   if(sel){const p=cur.selP;b.innerHTML=`<span class="lb">Giá tham khảo · size ${esc(sel)}</span><b>${p?esc(fmt(p)):'Báo giá'}</b><span class="nt">${p?'Giá tham khảo'+(o.d?' ngày '+esc(o.d):'')+', có thể thay đổi theo thời điểm. Nhắn shop để nhận giá chính xác, chốt giá khi cọc.':'Shop báo giá size này qua tin nhắn.'}</span>`;}
   else b.innerHTML=`<span class="lb">Giá tham khảo</span><b>${o.p?'Từ '+esc(fmt(o.p)):'Báo giá'}</b>${o.p0?`<s>${esc(fmt(o.p0))}</s>`:''}<span class="nt">${o.zs?'Chọn size để xem giá tham khảo.':'Chọn size để nhận báo giá chính xác.'}${o.d?' Cập nhật '+esc(o.d)+'.':''} Giá có thể thay đổi theo thời điểm.</span>`;}
@@ -1505,6 +1505,7 @@ function openWU(o){track('xem_warmup',{ma:o.m});cur=Object.assign({},o);oReset()
   $('dGal').innerHTML=`<div class="slides"><img src="${wuImg(o,1200)}" alt="${esc(o.n)}" onerror="this.onerror=null;this.src='${wuFb(o,1200)}'"></div>`;
   const rows=[['Loại',o.t],['Size',o.sz],['Giá','Đồng giá '+fmt(o.p)],['Đặt hàng','Báo mã mẫu và size, shop xác nhận qua Zalo']];
   const dl=$('dSpecs');dl.innerHTML='';rows.forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.append(dt,dd);});
+  {const dai=/dài/i.test(o.t||''),src=dai?'size/warmup-dai-tay.webp':'size/warmup-coc-tay.webp',lb=dai?'dài tay':'cộc tay';const sz=document.createElement('div');sz.className='dsz';sz.innerHTML=`<div class="dsz-h"><b>Bảng size áo ${lb}</b><a href="${src}" target="_blank" rel="noopener">Phóng to ↗</a></div><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Bảng size áo Warm up ${lb} NTZONE" loading="lazy" width="1600" height="1395"></a>`;dl.after(sz);}
   $('dAdd').hidden=true;$('dSame').hidden=true;addSel=new Set();$('dAlbum').hidden=true;
   $('dHold').textContent='Đặt mẫu này';$('dCart').hidden=true;$('dTT').href='https://www.tiktok.com/@ntzone_orderr';
   $('dLink').textContent=siteURL()+'#'+o.m;$('dShare').hidden=false;
@@ -1513,7 +1514,11 @@ function openWU(o){track('xem_warmup',{ma:o.m});cur=Object.assign({},o);oReset()
 polCarousel();rail();render();soon();orderSec();heroBuild();shopTiles();badge();fromHash();loadCfg();live();
 </script>
 <style>
-.wusz{margin-top:28px}
+.wusz{margin:18px 0 30px}
+.dsz{margin:14px 0 4px;border-radius:12px;overflow:hidden;background:#031640;border:1px solid rgba(255,255,255,.12)}
+.dsz-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:14px;color:#fff}
+.dsz-h a{color:#9db8ff;font-weight:600;text-decoration:none;white-space:nowrap}
+.dsz img{display:block;width:100%;height:auto}
 .wusz-img{display:block;margin-top:12px;border-radius:14px;overflow:hidden;background:#031640;box-shadow:0 18px 50px rgba(3,22,64,.18)}
 .wusz-img img{display:block;width:100%;height:auto}
 .wusz-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
